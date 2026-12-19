@@ -24,8 +24,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 /** Tests of the bridge to jnose-core. */
 class SmellAnalyzerTest {
 
-    /** jnose-core 0.9.4 detects 21 test smells. */
-    private static final int SMELLS_IN_JNOSE_CORE = 21;
+    /** jnose-core 0.9.5 detects 25 test smells. */
+    private static final int SMELLS_IN_JNOSE_CORE = 25;
 
     private static final int NOTHING_PRINTED = 0;
 
@@ -34,7 +34,7 @@ class SmellAnalyzerTest {
 
     @Test
     void allSmellsOfJnoseCoreAreKnown() {
-        assertEquals(SMELLS_IN_JNOSE_CORE, SmellAnalyzer.SMELL_NAMES.size(), "jnose-core 0.9.4 defines 21 smells");
+        assertEquals(SMELLS_IN_JNOSE_CORE, SmellAnalyzer.SMELL_NAMES.size(), "jnose-core 0.9.5 defines 25 smells");
     }
 
     @Test

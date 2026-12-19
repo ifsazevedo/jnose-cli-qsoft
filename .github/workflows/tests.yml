@@ -1,4 +1,4 @@
-# Runs the JNoseCli tests on GitHub's servers with JDK 25.
+## Runs the JNoseCli tests on GitHub's servers with JDK 25.
 # It starts on every push and pull request, every Monday (to check that the
 # jnose-core jar can still be downloaded), and manually from the Actions tab.
 name: Tests
@@ -11,8 +11,8 @@ on:
     - cron: "0 6 * * 1"
 
 env:
-  JNOSE_JAR: jnose-core-0.9.4-jar-with-dependencies.jar
-  JNOSE_URL: https://github.com/arieslab/jnose-core/releases/download/v0.9.4/jnose-core-0.9.4-jar-with-dependencies.jar
+  JNOSE_JAR: jnose-core-0.9.5-jar-with-dependencies.jar
+  JNOSE_URL: https://github.com/arieslab/jnose-core/releases/download/v0.9.5/jnose-core-0.9.5-jar-with-dependencies.jar
   JUNIT_JAR: junit-platform-console-standalone-1.11.4.jar
   JUNIT_URL: https://repo1.maven.org/maven2/org/junit/platform/junit-platform-console-standalone/1.11.4/junit-platform-console-standalone-1.11.4.jar
 

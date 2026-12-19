@@ -2,21 +2,21 @@
 ![Tests](https://github.com/ifsazevedo/jnose-cli-qsoft/actions/workflows/tests.yml/badge.svg)
 
 Unofficial command-line front end for the **JNose** test smell detector. It runs the
-JNose detection engine (`jnose-core` 0.9.4, the same engine used by JNose 2.5.0) on a
+JNose detection engine (`jnose-core` 0.9.5, the same engine used by JNose 2.6.0) on a
 local Java project and writes two CSV reports, without the JNose web interface.
 
 > This is not part of JNose and is not maintained by its authors. It was developed
 > for teaching QSOFT (Software Quality), MEI — School of Engineering of the Technical
 > University of Porto (ISEP), and is maintained for that purpose, pinned to
-> `jnose-core` 0.9.4. The original tool is https://github.com/arieslab/jnose.
+> `jnose-core` 0.9.5. The original tool is https://github.com/arieslab/jnose.
 
 ## Requirements
 
-- JDK 25 or later (`jnose-core` 0.9.4 is compiled for Java 25).
+- JDK 25 or later (`jnose-core` 0.9.5 is compiled for Java 25).
 - The official `jnose-core` jar, which already includes its only dependency (JavaParser):
 
 ```
-curl -LO https://github.com/arieslab/jnose-core/releases/download/v0.9.4/jnose-core-0.9.4-jar-with-dependencies.jar
+curl -LO https://github.com/arieslab/jnose-core/releases/download/v0.9.5/jnose-core-0.9.5-jar-with-dependencies.jar
 ```
 
 The project being analysed does **not** need to compile, to be a git repository or
@@ -29,20 +29,20 @@ and put the `jnose-core` jar in the same folder. Keep the four `.java` files tog
 no compilation is needed, the Java launcher compiles them on the fly.
 
 ```
-java -cp jnose-core-0.9.4-jar-with-dependencies.jar JNoseCli.java <project-folder> [output-folder]
+java -cp jnose-core-0.9.5-jar-with-dependencies.jar JNoseCli.java <project-folder> [output-folder]
 ```
 
 On macOS, if the default `java` is not version 25:
 
 ```
-"$(/usr/libexec/java_home -v 25)/bin/java" -cp jnose-core-0.9.4-jar-with-dependencies.jar JNoseCli.java <project-folder> reports
+"$(/usr/libexec/java_home -v 25)/bin/java" -cp jnose-core-0.9.5-jar-with-dependencies.jar JNoseCli.java <project-folder> reports
 ```
 
 ## Output
 
 | File | Content |
 |---|---|
-| `<project>_<date>-<time>_result_byclasstest.csv` | One row per test class: project, test class, test file, production file, LOC, number of methods, and one column per smell (21 smells, alphabetical order) with its number of occurrences. |
+| `<project>_<date>-<time>_result_byclasstest.csv` | One row per test class: project, test class, test file, production file, LOC, number of methods, and one column per smell (25 smells, alphabetical order) with its number of occurrences. |
 | `<project>_<date>-<time>_result_bytestsmells.csv` | One row per smell occurrence: project, test class, files, smell, test method, lines. |
 
 Both file names include the date and time of the analysis (e.g.
@@ -74,6 +74,15 @@ Exit codes: `0` success, `1` invalid arguments, `2` no test classes found,
 - **Static analysis.** Smells are detected from the source code alone; for example,
   MockMvc `andExpect(...)` calls are not recognised as assertions, so such tests are
   reported as Unknown Test (false positives).
+- **New detectors in 0.9.5 use narrow rules.**
+  - Test Run War: only calls to `System.setProperty`, `setProperties`, `clearProperty`,
+    `setIn`, `setOut`, `setErr`, and creating `FileWriter`, `FileOutputStream` or
+    `RandomAccessFile` in a test method.
+  - Test Code Duplication: only 3 or more identical, consecutive statements in two
+    test methods of the same class.
+  - Indirect Test: reported when no assertion refers directly to the production class
+    or to a variable of its type, so tests that assert on values returned by helper
+    methods are also reported (false positives).
 
 ## Design
 
@@ -92,8 +101,8 @@ launcher and, in this folder (on Windows use `;` instead of `:`):
 
 ```
 curl -LO https://repo1.maven.org/maven2/org/junit/platform/junit-platform-console-standalone/1.11.4/junit-platform-console-standalone-1.11.4.jar
-javac -d build -cp jnose-core-0.9.4-jar-with-dependencies.jar:junit-platform-console-standalone-1.11.4.jar *.java test/*.java
-java -jar junit-platform-console-standalone-1.11.4.jar execute --class-path build:jnose-core-0.9.4-jar-with-dependencies.jar --scan-class-path build
+javac -d build -cp jnose-core-0.9.5-jar-with-dependencies.jar:junit-platform-console-standalone-1.11.4.jar *.java test/*.java
+java -jar junit-platform-console-standalone-1.11.4.jar execute --class-path build:jnose-core-0.9.5-jar-with-dependencies.jar --scan-class-path build
 ```
 
 JNose itself reports **Lazy Test** in these tests: several focused test methods

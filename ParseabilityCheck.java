@@ -23,7 +23,7 @@ import java.util.stream.Stream;
  */
 final class ParseabilityCheck {
 
-    /** Folders that jnose-core does not analyse (same list as jnose-core 0.9.4). */
+    /** Folders that jnose-core does not analyse (same list as jnose-core 0.9.5). */
     static final Set<String> SKIPPED_FOLDERS =
             Set.of("target", "build", "classes", ".git", "node_modules", "out", "bin", "dist");
 

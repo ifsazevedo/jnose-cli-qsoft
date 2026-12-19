@@ -18,7 +18,7 @@ import java.util.List;
  * Command-line interface: reads the arguments, runs the analysis, writes the
  * reports and reports the outcome through messages and exit codes.
  *
- * <p>Usage: {@code java -cp jnose-core-0.9.4-jar-with-dependencies.jar JNoseCli.java <project-folder> [output-folder]}
+ * <p>Usage: {@code java -cp jnose-core-0.9.5-jar-with-dependencies.jar JNoseCli.java <project-folder> [output-folder]}
  */
 public final class JNoseCli {
 

@@ -26,7 +26,7 @@ import java.util.logging.Logger;
  */
 final class SmellAnalyzer {
 
-    /** JNose default: a test with more statements than this is a Verbose Test. */
+    /** JNose default: a test whose body spans 30 or more lines (not statements) is a Verbose Test. */
     static final int VERBOSE_TEST_MAX_STATEMENTS = 30;
 
     /** Names of the smells jnose-core detects, in its (alphabetical) order. */
@@ -35,7 +35,7 @@ final class SmellAnalyzer {
     /** Package of jnose-core, used to configure its loggers. */
     static final String LIBRARY_LOGGER = "io.github.arieslab";
 
-    /** All 21 smells enabled, with the JNose default threshold for Verbose Test. */
+    /** All 25 smells of jnose-core 0.9.5 enabled, with the JNose default threshold for Verbose Test. */
     static final Config ALL_SMELLS = new Config() {
         public boolean assertionRoulette() { return true; }
         public boolean conditionalTestLogic() { return true; }
@@ -58,6 +58,10 @@ final class SmellAnalyzer {
         public boolean ignoredTest() { return true; }
         public boolean resourceOptimism() { return true; }
         public boolean magicNumberTest() { return true; }
+        public boolean testRunWar() { return true; }
+        public boolean indirectTest() { return true; }
+        public boolean forTestOnly() { return true; }
+        public boolean testCodeDuplication() { return true; }
         public int maxStatements() { return VERBOSE_TEST_MAX_STATEMENTS; }
     };
 
